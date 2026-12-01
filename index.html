@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Planificador · Año escolar 2027</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>PlanifiK2 · Año escolar 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cpath d='M3 27L11 17L14 20L19 6L25 17L28 14L30 27Z' fill='%23c9d8ea'/%3E%3Cpath d='M19 6L19 27L30 27L28 14L25 17Z' fill='%239fb6d2'/%3E%3Cpath d='M19 6L16.5 12L18 11L19.5 13L21 10.5L22.5 12Z' fill='white'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f4f3ee; --surface:#fff; --ink:#1b2430; --muted:#535e6b; --line:#d8d5cb; --line-2:#e8e6df;
@@ -26,7 +26,11 @@ button,input,textarea{font:inherit;color:inherit}
 .print-only{display:none}
 
 /* Encabezado */
-.top{background:var(--brand);color:#fff;padding:1.5rem 0 1.25rem}
+.top{background:var(--brand);color:#fff;padding:1.5rem 0 1.25rem;position:relative;overflow:hidden}
+.top .wrap{position:relative;z-index:1}
+.top .k2-bg{position:absolute;right:-1rem;bottom:0;width:min(560px,75vw);height:auto;opacity:.09;pointer-events:none}
+.brand{display:flex;align-items:center;gap:.75rem;margin-top:.15rem}
+.brand .k2{width:clamp(3rem,9vw,4.2rem);height:auto;flex:none}
 .top .eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .top h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:750;letter-spacing:-.01em;margin-top:.1rem}
 .top-grid{display:grid;gap:1rem;margin-top:1rem;grid-template-columns:1fr}
@@ -185,7 +189,7 @@ dialog::backdrop{background:rgba(20,28,40,.45)}
 @media print{
   @page{margin:14mm}
   body{background:#fff;font-size:11pt}
-  .no-print,.toolbar,.btn-add,.item-actions,.head-actions,.item-details,.toast,dialog,.notice-storage,.steps,.now-chile{display:none!important}
+  .no-print,.k2-bg,.toolbar,.btn-add,.item-actions,.head-actions,.item-details,.toast,dialog,.notice-storage,.steps,.now-chile{display:none!important}
   .print-only{display:block}
   .top{background:#fff;color:#000;padding:0 0 .5rem;border-bottom:2px solid #000}
   .top .eyebrow,.teacher label,.overall .prog-label{color:#000;opacity:1}
@@ -205,9 +209,18 @@ dialog::backdrop{background:rgba(20,28,40,.45)}
 </head>
 <body>
 <header class="top">
+  <svg class="k2-bg" viewBox="0 0 80 56" aria-hidden="true" focusable="false"><path d="M0 56 L22 30 L28 36 L44 4 L58 30 L64 24 L80 56 Z" fill="#fff"/></svg>
   <div class="wrap">
     <p class="eyebrow">Año escolar 2027</p>
-    <h1>Planificador</h1>
+    <div class="brand">
+      <svg class="k2" viewBox="0 0 80 56" role="img" aria-label="Ilustración del monte K2">
+        <path d="M2 54 L22 30 L28 36 L44 6 L58 30 L64 24 L78 54 Z" fill="#c9d8ea"/>
+        <path d="M44 6 L44 54 L78 54 L64 24 L58 30 Z" fill="#9fb6d2"/>
+        <path d="M44 6 L38 18 L41.5 16 L44.5 20 L47.5 15.5 L51 18.5 Z" fill="#fff"/>
+        <path d="M22 30 L19 34 L22 33 L24.5 35 L26 33.5 Z" fill="#fff" opacity=".85"/>
+      </svg>
+      <h1>PlanifiK2</h1>
+    </div>
     <div class="top-grid">
       <div class="teacher">
         <label for="teacher">Nombre del profesor/a</label>
@@ -929,7 +942,7 @@ dialog::backdrop{background:rgba(20,28,40,.45)}
         if (!data || typeof data !== 'object' || !('prep' in data || 'subjects' in data)) throw new Error('formato');
         next = normalize(data);
       } catch (e) {
-        openDialog({ title: 'No se pudo importar', message: 'El archivo «' + file.name + '» no parece ser un avance exportado desde el Planificador.', ok: 'Entendido' });
+        openDialog({ title: 'No se pudo importar', message: 'El archivo «' + file.name + '» no parece ser un avance exportado desde PlanifiK2.', ok: 'Entendido' });
         return;
       }
       var k = next.subjects.length;
